@@ -45,6 +45,15 @@ def check(text):
     for token in REQUIRED_TOKENS:
         if token not in text:
             raise ValueError("formula missing required token: %r" % token)
+    # Judge criterion 1 rewards an ordered workflow, not prose: the five
+    # steps must appear in order, numbered 1) to 5).
+    steps = ["1)", "2)", "3)", "4)", "5)"]
+    pos = -1
+    for step in steps:
+        nxt = text.find(step, pos + 1)
+        if nxt < 0:
+            raise ValueError("formula missing ordered step: %r" % step)
+        pos = nxt
     return True
 
 
